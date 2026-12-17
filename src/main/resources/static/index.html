@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Hospital Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Smart Hospital Management System</h1><p>Appointments • Patients • Doctors • Departments</p></header>
+  <main>
+    <section class="stats">
+      <article><span id="departmentCount">0</span><p>Departments</p></article>
+      <article><span id="doctorCount">0</span><p>Doctors</p></article>
+      <article><span id="patientCount">0</span><p>Patients</p></article>
+      <article><span id="appointmentCount">0</span><p>Appointments</p></article>
+    </section>
+    <section class="panel">
+      <h2>Quick API actions</h2>
+      <div class="actions">
+        <button type="button" onclick="loadAll()">Refresh dashboard</button>
+        <button type="button" onclick="showList('departments')">Departments</button>
+        <button type="button" onclick="showList('doctors')">Doctors</button>
+        <button type="button" onclick="showList('patients')">Patients</button>
+        <button type="button" onclick="showList('appointments')">Appointments</button>
+        <button type="button" onclick="showList('medical-records')">Medical records</button>
+        <button type="button" onclick="showList('payments')">Payments</button>
+      </div>
+      <pre id="output">Choose an action to view data.</pre>
+    </section>
+    <section class="panel">
+      <h2>Register a patient</h2>
+      <form id="patientForm">
+        <input name="patientName" placeholder="Patient name" maxlength="100" required>
+        <input name="email" type="email" placeholder="Email" maxlength="100">
+        <input name="phone" placeholder="Phone" maxlength="15">
+        <input name="dateOfBirth" type="date">
+        <select name="gender"><option value="">Gender</option><option>MALE</option><option>FEMALE</option><option>OTHER</option></select>
+        <input name="bloodGroup" placeholder="Blood group (e.g. O+)" maxlength="5">
+        <input name="address" placeholder="Address" maxlength="255">
+        <button type="submit">Register patient</button>
+      </form>
+      <p id="message"></p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
