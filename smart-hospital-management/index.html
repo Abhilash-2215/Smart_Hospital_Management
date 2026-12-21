@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedCare SmartHMS — Connected Hospital Management Platform</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="landing-nav">
+    <a class="brand-mark" href="index.html">
+      <img src="assets/icons/logo.svg" alt="MedCare SmartHMS">
+      <span>MedCare SmartHMS</span>
+    </a>
+    <div class="flex-row">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+      <a class="btn btn-secondary btn-sm" href="register.html">Patient Sign Up</a>
+      <a class="btn btn-primary btn-sm" href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Sign In</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="landing-hero">
+      <div>
+        <span class="hero-badge"><i class="fa-solid fa-heart-pulse"></i> Connected Healthcare SaaS Platform</span>
+        <h1>Seamless care connecting <span class="gradient-text">Patients, Doctors &amp; Admins</span></h1>
+        <p>A modern, fully interactive hospital management suite featuring smart appointment approvals, conflict-free scheduling, digital prescriptions, billing, receipts, and real-time analytics.</p>
+        <div class="flex-row">
+          <a class="btn btn-primary btn-lg" href="login.html?role=patient"><i class="fa-solid fa-user-injured"></i> Patient Portal</a>
+          <a class="btn btn-teal btn-lg" href="login.html?role=doctor"><i class="fa-solid fa-user-doctor"></i> Doctor Portal</a>
+          <a class="btn btn-secondary btn-lg" href="login.html?role=admin"><i class="fa-solid fa-shield-halved"></i> Admin Desk</a>
+        </div>
+      </div>
+      <div class="hero-showcase">
+        <img src="assets/images/hospital-hero.jpg" alt="Modern hospital atrium">
+        <div class="floating-stat one">
+          <i class="fa-solid fa-calendar-check"></i>
+          <div><strong>Live Sync Workflow</strong><br><small class="muted">Instant cross-portal updates</small></div>
+        </div>
+        <div class="floating-stat two">
+          <i class="fa-solid fa-file-invoice-dollar"></i>
+          <div><strong>Smart Billing</strong><br><small class="muted">Invoices &amp; receipts in 1 click</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section">
+      <div class="section-head">
+        <h2>Three Dedicated, Synchronized Portals</h2>
+        <p>Every action updates all connected dashboards immediately via shared state persistence.</p>
+      </div>
+      <div class="role-grid">
+        <article class="role-card">
+          <div class="role-icon"><i class="fa-solid fa-user-injured"></i></div>
+          <h3>Patient Portal</h3>
+          <ul>
+            <li>Book appointments with live slot availability</li>
+            <li>Track approvals, calendar &amp; reminders</li>
+            <li>View prescriptions &amp; lab reports</li>
+            <li>Pay bills &amp; download receipts</li>
+          </ul>
+          <a class="btn btn-primary" href="login.html?role=patient" style="margin-top:auto;">Open Patient Login</a>
+        </article>
+
+        <article class="role-card doctor">
+          <div class="role-icon"><i class="fa-solid fa-user-doctor"></i></div>
+          <h3>Doctor Portal</h3>
+          <ul>
+            <li>Today's &amp; upcoming approved consultations</li>
+            <li>Full patient medical history drawer</li>
+            <li>Write prescriptions, notes &amp; lab requests</li>
+            <li>Schedule follow-ups &amp; manage availability</li>
+          </ul>
+          <a class="btn btn-teal" href="login.html?role=doctor" style="margin-top:auto;">Open Doctor Login</a>
+        </article>
+
+        <article class="role-card admin">
+          <div class="role-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Admin Control Desk</h3>
+          <ul>
+            <li>Accept, reject or reschedule requests</li>
+            <li>Manage doctors, patients, rooms &amp; staff</li>
+            <li>Generate itemized bills &amp; print invoices</li>
+            <li>Live Chart.js analytics &amp; CSV exports</li>
+          </ul>
+          <a class="btn btn-lavender" href="login.html?role=admin" style="margin-top:auto;">Open Admin Login</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="landing-section">
+      <div class="section-head">
+        <h2>End-to-End Connected Workflow</h2>
+        <p>Test the entire hospital lifecycle in seconds using demo credentials or a new patient account.</p>
+      </div>
+      <div class="workflow-strip">
+        <div class="workflow-step"><div class="workflow-num">1</div><strong>Request</strong><br><small class="muted">Patient books doctor &amp; slot</small></div>
+        <div class="workflow-step"><div class="workflow-num">2</div><strong>Approve</strong><br><small class="muted">Admin accepts or reschedules</small></div>
+        <div class="workflow-step"><div class="workflow-num">3</div><strong>Consult</strong><br><small class="muted">Doctor writes Rx &amp; lab tests</small></div>
+        <div class="workflow-step"><div class="workflow-num">4</div><strong>Invoice</strong><br><small class="muted">Admin generates itemized bill</small></div>
+        <div class="workflow-step"><div class="workflow-num">5</div><strong>Pay</strong><br><small class="muted">Patient pays &amp; prints receipt</small></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <strong>MedCare SmartHMS</strong> — Frontend Prototype (HTML5 • CSS3 • Vanilla JS • Chart.js • LocalStorage) • Ready for Spring Boot &amp; JWT integration.
+  </footer>
+
+  <script src="js/database.js"></script>
+</body>
+</html>

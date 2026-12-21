@@ -1,0 +1,353 @@
+{
+  "info": {
+    "name": "Smart Hospital Management System",
+    "_postman_id": "cbd8b923-8a4e-4b6b-9f61-9c0f3f1b0001",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create department",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/departments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"departmentName\": \"Cardiology\",\n  \"description\": \"Heart treatment\",\n  \"floorNumber\": 2,\n  \"departmentStatus\": \"ACTIVE\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Get departments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/departments"
+      }
+    },
+    {
+      "name": "Create doctor",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/doctors",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"doctorName\": \"Dr. Arun Kumar\",\n  \"email\": \"arun@hospital.com\",\n  \"phone\": \"9876543210\",\n  \"specialization\": \"Cardiologist\",\n  \"qualification\": \"MBBS, MD\",\n  \"consultationFee\": 700,\n  \"departmentId\": 1,\n  \"availabilityStatus\": \"AVAILABLE\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Get doctors",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/doctors"
+      }
+    },
+    {
+      "name": "Create patient",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/patients",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientName\": \"Rahul Sharma\",\n  \"email\": \"rahul@gmail.com\",\n  \"phone\": \"9876543211\",\n  \"dateOfBirth\": \"2002-05-15\",\n  \"gender\": \"MALE\",\n  \"bloodGroup\": \"O+\",\n  \"address\": \"Mysuru, Karnataka\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Get patients",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/patients"
+      }
+    },
+    {
+      "name": "Book appointment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/appointments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientId\": 1,\n  \"doctorId\": 1,\n  \"appointmentDate\": \"2026-12-20\",\n  \"appointmentTime\": \"10:30:00\",\n  \"reason\": \"Regular checkup\",\n  \"status\": \"BOOKED\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Get appointments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/appointments"
+      }
+    },
+    {
+      "name": "Create medical record",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/medical-records",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientId\": 1,\n  \"doctorId\": 1,\n  \"appointmentId\": 1,\n  \"symptoms\": \"Fatigue\",\n  \"diagnosis\": \"Needs follow-up\",\n  \"prescription\": \"As advised\",\n  \"notes\": \"Follow-up recommended\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Get medical records",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/medical-records"
+      }
+    },
+    {
+      "name": "Create payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/payments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientId\": 1,\n  \"appointmentId\": 1,\n  \"amount\": 700,\n  \"paymentMethod\": \"UPI\",\n  \"paymentStatus\": \"PAID\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Get payments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/payments"
+      }
+    },
+    {
+      "name": "Get departments by ID 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/departments/1"
+      }
+    },
+    {
+      "name": "Delete departments ID 1",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/departments/1"
+      }
+    },
+    {
+      "name": "Get doctors by ID 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/doctors/1"
+      }
+    },
+    {
+      "name": "Delete doctors ID 1",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/doctors/1"
+      }
+    },
+    {
+      "name": "Get patients by ID 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/patients/1"
+      }
+    },
+    {
+      "name": "Delete patients ID 1",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/patients/1"
+      }
+    },
+    {
+      "name": "Get appointments by ID 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/appointments/1"
+      }
+    },
+    {
+      "name": "Delete appointments ID 1",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/appointments/1"
+      }
+    },
+    {
+      "name": "Get medical-records by ID 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/medical-records/1"
+      }
+    },
+    {
+      "name": "Delete medical-records ID 1",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/medical-records/1"
+      }
+    },
+    {
+      "name": "Get payments by ID 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/payments/1"
+      }
+    },
+    {
+      "name": "Delete payments ID 1",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/payments/1"
+      }
+    },
+    {
+      "name": "Create doctor schedule",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/schedules",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"doctorId\": 1,\n  \"dayOfWeek\": \"MONDAY\",\n  \"startTime\": \"09:00:00\",\n  \"endTime\": \"13:00:00\",\n  \"slotDurationMinutes\": 30,\n  \"active\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Get all doctor schedules",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/schedules"
+      }
+    },
+    {
+      "name": "Get schedules by doctor ID 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/schedules/doctor/1"
+      }
+    },
+    {
+      "name": "Get available slots for doctor 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/schedules/doctor/1/available-slots?date=2026-12-22"
+      }
+    },
+    {
+      "name": "Find next available slot for doctor 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/schedules/doctor/1/next-available?fromDate=2026-12-21&days=14"
+      }
+    },
+    {
+      "name": "Get active schedules by day",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/schedules/day/MONDAY"
+      }
+    }
+  ]
+}

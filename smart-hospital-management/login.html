@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — MedCare SmartHMS</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <section class="auth-visual">
+      <img class="bg-art" src="assets/images/hospital-hero.jpg" alt="Hospital atrium">
+      <div class="auth-orb a"></div>
+      <div class="auth-orb b"></div>
+
+      <div class="auth-visual-content">
+        <a class="brand-mark" href="index.html" style="color:#fff;">
+          <img src="assets/icons/logo.svg" alt="Logo">
+          <span style="color:#fff;-webkit-text-fill-color:#fff;">MedCare SmartHMS</span>
+        </a>
+      </div>
+
+      <div class="auth-visual-content">
+        <h2>Connected care, simplified for every role.</h2>
+        <p>Sign in to access real-time appointment approvals, clinical prescriptions, interactive schedules, and unified billing across Patient, Doctor, and Admin portals.</p>
+        <img class="auth-illustration" src="assets/images/medical-team.jpg" alt="Healthcare team illustration">
+      </div>
+
+      <div class="auth-visual-content" style="font-size:0.8rem;opacity:0.85;">
+        Demo prototype using simulated authentication. Do not enter real passwords or medical data.
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="flex-between">
+          <div>
+            <h1>Welcome Back</h1>
+            <p class="muted" style="margin:0;font-size:0.86rem;">Choose your portal role and sign in</p>
+          </div>
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+        </div>
+
+        <div class="role-tabs" role="tablist">
+          <button class="role-tab active" type="button" data-role="patient"><i class="fa-solid fa-user"></i> Patient</button>
+          <button class="role-tab" type="button" data-role="doctor"><i class="fa-solid fa-user-doctor"></i> Doctor</button>
+          <button class="role-tab" type="button" data-role="admin"><i class="fa-solid fa-shield-halved"></i> Admin</button>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-envelope lead"></i>
+              <input class="form-control" id="loginEmail" type="email" placeholder="you@medcare.local" required>
+            </div>
+            <span class="field-error" id="loginEmailError"></span>
+          </div>
+
+          <div class="form-group" style="margin-top:8px;">
+            <label for="loginPassword">Password</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-lock lead"></i>
+              <input class="form-control" id="loginPassword" type="password" placeholder="Enter your password" required>
+              <button class="input-eye" type="button" onclick="HMSAuth.togglePassword('loginPassword', this)" aria-label="Show or hide password">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+            <span class="field-error" id="loginPasswordError"></span>
+          </div>
+
+          <div class="flex-between" style="margin:10px 0 18px;font-size:0.82rem;">
+            <label style="display:flex;align-items:center;gap:7px;cursor:pointer;color:var(--text-secondary);">
+              <input type="checkbox" id="rememberMe"> Remember me
+            </label>
+            <button type="button" style="background:none;border:none;color:var(--primary);font-weight:700;cursor:pointer;" onclick="HMSUI.openModal('forgotModal')">Forgot password?</button>
+          </div>
+
+          <button class="btn btn-primary btn-lg" type="submit" style="width:100%;">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In to Dashboard
+          </button>
+        </form>
+
+        <div class="demo-cred-box" id="demoCredBox"></div>
+
+        <p id="registerPrompt" style="text-align:center;margin:16px 0 0;font-size:0.85rem;color:var(--text-secondary);">
+          New patient? <a href="register.html" style="color:var(--primary);font-weight:700;">Create an account</a>
+        </p>
+        <p style="text-align:center;margin:8px 0 0;font-size:0.8rem;">
+          <a href="index.html" class="muted"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal-overlay" id="forgotModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div><h3>Reset Password</h3><p>Simulated password recovery link</p></div>
+        <button class="icon-btn" type="button" onclick="HMSUI.closeModal('forgotModal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="forgotForm">
+        <div class="form-group">
+          <label for="forgotEmail">Registered Email Address</label>
+          <input class="form-control" id="forgotEmail" type="email" required placeholder="you@medcare.local">
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" type="button" onclick="HMSUI.closeModal('forgotModal')">Cancel</button>
+          <button class="btn btn-primary" type="submit">Send Reset Link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/database.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

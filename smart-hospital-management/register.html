@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Registration — MedCare SmartHMS</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <section class="auth-visual">
+      <img class="bg-art" src="assets/images/hospital-hero.jpg" alt="Modern hospital">
+      <div class="auth-orb a"></div>
+      <div class="auth-orb b"></div>
+      <div class="auth-visual-content">
+        <a class="brand-mark" href="index.html">
+          <img src="assets/icons/logo.svg" alt="Logo">
+          <span style="color:#fff;-webkit-text-fill-color:#fff;">MedCare SmartHMS</span>
+        </a>
+      </div>
+      <div class="auth-visual-content">
+        <h2>Your health records &amp; appointments, always accessible.</h2>
+        <p>Register in under a minute to browse specialists, book conflict-free appointments, receive instant approval notifications, and pay invoices online.</p>
+        <img class="auth-illustration" src="assets/images/medical-team.jpg" alt="Medical team">
+      </div>
+      <div class="auth-visual-content" style="font-size:0.8rem;opacity:0.85;">
+        Demo prototype — stores fictional registration data in LocalStorage only.
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card" style="width:min(540px,100%);">
+        <div class="flex-between" style="margin-bottom:14px;">
+          <div>
+            <h1>Patient Registration</h1>
+            <p class="muted" style="margin:0;font-size:0.85rem;">Create your personal MedCare patient account</p>
+          </div>
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+        </div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="regName">Full Name *</label>
+              <input class="form-control" id="regName" placeholder="e.g. Aisha Khan" required>
+              <span class="field-error" id="regNameError"></span>
+            </div>
+            <div class="form-group">
+              <label for="regEmail">Email Address *</label>
+              <input class="form-control" id="regEmail" type="email" placeholder="aisha@patient.local" required>
+              <span class="field-error" id="regEmailError"></span>
+            </div>
+            <div class="form-group">
+              <label for="regPhone">Phone Number *</label>
+              <input class="form-control" id="regPhone" type="tel" placeholder="9876543210" required>
+              <span class="field-error" id="regPhoneError"></span>
+            </div>
+            <div class="form-group">
+              <label for="regDob">Date of Birth</label>
+              <input class="form-control" id="regDob" type="date">
+              <span class="field-error" id="regDobError"></span>
+            </div>
+            <div class="form-group">
+              <label for="regGender">Gender</label>
+              <select class="form-control" id="regGender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="regBlood">Blood Group</label>
+              <select class="form-control" id="regBlood">
+                <option>O+</option><option>O-</option><option>A+</option><option>A-</option>
+                <option>B+</option><option>B-</option><option>AB+</option><option>AB-</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="regPassword">Password *</label>
+              <div class="input-icon-wrap">
+                <i class="fa-solid fa-lock lead"></i>
+                <input class="form-control" id="regPassword" type="password" placeholder="Min 6 characters" required>
+                <button class="input-eye" type="button" onclick="HMSAuth.togglePassword('regPassword', this)"><i class="fa-solid fa-eye"></i></button>
+              </div>
+              <span class="field-error" id="regPasswordError"></span>
+            </div>
+            <div class="form-group">
+              <label for="regConfirm">Confirm Password *</label>
+              <div class="input-icon-wrap">
+                <i class="fa-solid fa-lock lead"></i>
+                <input class="form-control" id="regConfirm" type="password" placeholder="Re-enter password" required>
+                <button class="input-eye" type="button" onclick="HMSAuth.togglePassword('regConfirm', this)"><i class="fa-solid fa-eye"></i></button>
+              </div>
+              <span class="field-error" id="regConfirmError"></span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-lg" type="submit" style="width:100%;margin-top:10px;">
+            <i class="fa-solid fa-user-plus"></i> Create Patient Account
+          </button>
+        </form>
+
+        <p style="text-align:center;margin:16px 0 0;font-size:0.85rem;color:var(--text-secondary);">
+          Already registered? <a href="login.html?role=patient" style="color:var(--primary);font-weight:700;">Sign in here</a>
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/database.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

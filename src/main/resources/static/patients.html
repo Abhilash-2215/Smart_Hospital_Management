@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Management — MedCare SmartHMS</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Collapsible Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <img src="assets/icons/logo.svg" alt="MedCare SmartHMS logo">
+        <div class="brand-text">
+          <strong>MedCare HMS</strong>
+          <span>Smart Hospital Suite</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-section-label">Core Operations</span>
+        <a class="nav-item" href="index.html#overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a class="nav-item active" href="patients.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span class="nav-label">Patient Management</span>
+          <span class="nav-badge" id="navPatientsBadge">0</span>
+        </a>
+        <a class="nav-item" href="index.html#doctors">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+          <span class="nav-label">Doctor Management</span>
+        </a>
+        <a class="nav-item" href="index.html#appointments">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span class="nav-label">Appointments</span>
+        </a>
+
+        <span class="nav-section-label">Inpatient Care</span>
+        <a class="nav-item" href="index.html#rooms">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+          <span class="nav-label">Room Management</span>
+        </a>
+        <a class="nav-item" href="index.html#admissions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
+          <span class="nav-label">Admissions</span>
+        </a>
+        <a class="nav-item" href="index.html#discharge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span class="nav-label">Discharge Management</span>
+        </a>
+
+        <span class="nav-section-label">System</span>
+        <a class="nav-item" href="index.html#payroll">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span class="nav-label">Staff &amp; Payroll</span>
+        </a>
+        <a class="nav-item" href="index.html#reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span class="nav-label">Reports</span>
+        </a>
+        <a class="nav-item" href="index.html#settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span class="nav-label">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="api-status-card">
+          <span class="status-dot" id="apiStatusDot"></span>
+          <div class="api-status-text">
+            <strong id="apiStatusLabel">Checking API…</strong>
+            <small id="apiStatusSub">localhost:8080/api</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Area -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" type="button" data-action="toggle-sidebar" data-tooltip="Toggle menu" aria-label="Toggle sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="page-heading">
+            <h1>Patient Management</h1>
+            <p>Register, search, filter, edit, and review complete patient histories</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="live-clock">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="liveClockText">Loading…</span>
+          </div>
+
+          <button class="icon-btn" type="button" data-action="toggle-theme" data-tooltip="Toggle theme" aria-label="Toggle dark mode">
+            <svg data-theme-icon="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg data-theme-icon="sun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+
+          <button class="btn btn-primary" type="button" onclick="HMSPatients.openAddModal()">+ Add Patient</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Mini Summary Stats -->
+        <section class="metric-row">
+          <div class="mini-stat"><span>Total Patients</span><strong id="statTotal" class="skeleton">0</strong></div>
+          <div class="mini-stat"><span>Active Outpatients</span><strong id="statActive" style="color:var(--teal);" class="skeleton">0</strong></div>
+          <div class="mini-stat"><span>Admitted Inpatients</span><strong id="statAdmitted" style="color:var(--primary);" class="skeleton">0</strong></div>
+          <div class="mini-stat"><span>Discharged</span><strong id="statDischarged" style="color:var(--purple);" class="skeleton">0</strong></div>
+        </section>
+
+        <!-- Patient Directory Card -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Patient Directory</h2>
+              <p class="card-subtitle">Live records from <code>/api/patients</code> enriched with appointments &amp; medical records</p>
+            </div>
+            <div class="gap-row">
+              <select class="form-control" id="pageSizeSelect" style="width:auto;">
+                <option value="6">6 / page</option>
+                <option value="10">10 / page</option>
+                <option value="20">20 / page</option>
+              </select>
+              <button class="btn btn-secondary btn-sm" type="button" onclick="HMSPatients.exportCSV()">Export CSV</button>
+              <button class="btn btn-secondary btn-sm" type="button" onclick="HMSPatients.refresh()">Refresh</button>
+            </div>
+          </div>
+
+          <!-- Instant Search & Multi-Filter Toolbar -->
+          <div class="filter-toolbar">
+            <input class="form-control" id="patientSearchInput" type="search" placeholder="Search by name, ID, phone, or email…">
+            <select class="form-control" id="filterDoctor"><option value="">All Doctors</option></select>
+            <select class="form-control" id="filterDisease"><option value="">All Diseases / Reasons</option></select>
+            <select class="form-control" id="filterAge">
+              <option value="">All Ages</option>
+              <option value="0-18">Under 18</option>
+              <option value="18-40">18 – 40 yrs</option>
+              <option value="41-60">41 – 60 yrs</option>
+              <option value="60+">Above 60</option>
+            </select>
+            <select class="form-control" id="filterStatus">
+              <option value="">All Statuses</option>
+              <option value="ACTIVE">ACTIVE</option>
+              <option value="ADMITTED">ADMITTED</option>
+              <option value="DISCHARGED">DISCHARGED</option>
+              <option value="INACTIVE">INACTIVE</option>
+            </select>
+            <button class="btn btn-secondary btn-sm" type="button" onclick="HMSPatients.resetFilters()">Clear</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Patient</th>
+                  <th>Age / Gender</th>
+                  <th>Contact</th>
+                  <th>Assigned Doctor</th>
+                  <th>Diagnosis / Reason</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="patientsTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="pagination">
+            <span id="paginationInfo">Loading patients…</span>
+            <div class="page-buttons" id="pageButtons"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Back to Top & FAB -->
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" data-tooltip="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+  <div class="fab-group" id="fabGroup">
+    <div class="fab-menu">
+      <button class="fab-item" type="button" onclick="HMSPatients.openAddModal()">+ Add Patient</button>
+      <a class="fab-item" href="index.html#appointments">Book Appointment</a>
+      <button class="fab-item" type="button" onclick="HMSPatients.exportCSV()">Export CSV</button>
+    </div>
+    <button class="fab-main" id="fabToggle" type="button" aria-label="Quick actions" data-tooltip="Quick Actions">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+  </div>
+
+  <!-- MODAL: Add / Edit Patient -->
+  <div class="modal-overlay" id="patientModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="patientModalTitle">Register New Patient</h3>
+          <p id="patientModalSub">Save directly to your Spring Boot MySQL database.</p>
+        </div>
+        <button class="icon-btn" type="button" onclick="HMSUI.closeModal('patientModal')">✕</button>
+      </div>
+      <form id="patientForm" novalidate>
+        <input type="hidden" id="editPatientId">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="patientName">Full Name *</label>
+            <input class="form-control" id="patientName" placeholder="e.g. Rahul Sharma" required>
+            <span class="field-error" id="patientNameError"></span>
+          </div>
+          <div class="form-group">
+            <label for="patientEmail">Email Address</label>
+            <input class="form-control" id="patientEmail" type="email" placeholder="patient@email.com">
+            <span class="field-error" id="patientEmailError"></span>
+          </div>
+          <div class="form-group">
+            <label for="patientPhone">Phone Number</label>
+            <input class="form-control" id="patientPhone" type="tel" placeholder="9876543211">
+            <span class="field-error" id="patientPhoneError"></span>
+          </div>
+          <div class="form-group">
+            <label for="patientDob">Date of Birth</label>
+            <input class="form-control" id="patientDob" type="date">
+            <span class="field-error" id="patientDobError"></span>
+          </div>
+          <div class="form-group">
+            <label for="patientGender">Gender</label>
+            <select class="form-control" id="patientGender">
+              <option value="">Select gender</option>
+              <option value="MALE">MALE</option>
+              <option value="FEMALE">FEMALE</option>
+              <option value="OTHER">OTHER</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="patientBloodGroup">Blood Group</label>
+            <select class="form-control" id="patientBloodGroup">
+              <option value="">Select blood group</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option>
+              <option>O+</option><option>O-</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="patientAddress">Address</label>
+            <input class="form-control" id="patientAddress" placeholder="City, State">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" type="button" onclick="HMSUI.closeModal('patientModal')">Cancel</button>
+          <button class="btn btn-primary" id="patientSubmitBtn" type="submit">Register Patient</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: View Patient Details -->
+  <div class="modal-overlay" id="viewPatientModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="detailTitle">Patient Details</h3>
+          <p id="detailSub"></p>
+        </div>
+        <div class="gap-row">
+          <span class="badge badge-emerald" id="detailStatusBadge">ACTIVE</span>
+          <button class="icon-btn" type="button" onclick="HMSUI.closeModal('viewPatientModal')">✕</button>
+        </div>
+      </div>
+      <div class="detail-grid" id="detailGrid"></div>
+      <h4 style="margin:12px 0 8px;font-size:0.9rem;">Appointment History</h4>
+      <div class="timeline-list" id="detailAppointments"></div>
+      <h4 style="margin:16px 0 8px;font-size:0.9rem;">Medical Records</h4>
+      <div class="timeline-list" id="detailRecords"></div>
+      <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap;">
+        <div class="gap-row">
+          <button class="btn btn-secondary btn-sm" id="detailEditBtn" type="button">Edit Patient</button>
+          <button class="btn btn-danger btn-sm" id="detailDeleteBtn" type="button">Remove Patient</button>
+        </div>
+        <div class="gap-row">
+          <a class="btn btn-secondary btn-sm" href="index.html#reports">Signed Reports</a>
+          <a class="btn btn-teal btn-sm" href="index.html#appointments">Book Appointment</a>
+          <button class="btn btn-secondary btn-sm" type="button" onclick="HMSUI.closeModal('viewPatientModal')">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Delete Confirmation -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div><h3>Confirm Deletion</h3><p>This will call DELETE /api/patients/{id}</p></div>
+        <button class="icon-btn" type="button" onclick="HMSUI.closeModal('deleteModal')">✕</button>
+      </div>
+      <p id="deleteMessage" style="margin:0;color:var(--text-secondary);font-size:0.92rem;"></p>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" onclick="HMSUI.closeModal('deleteModal')">Cancel</button>
+        <button class="btn btn-danger" id="confirmDeleteBtn" type="button">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/patients.js"></script>
+</body>
+</html>

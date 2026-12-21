@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Smart Hospital Management System — Responsive Breakpoints (responsive.css)
+   ========================================================================== */
+
+@media (max-width: 1380px) {
+  .kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .filter-toolbar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1120px) {
+  .span-7, .span-5, .span-6 {
+    grid-column: span 12;
+  }
+  .split-grid {
+    grid-template-columns: 1fr;
+  }
+  .slot-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+  .search-box {
+    width: 190px;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: var(--sidebar-width) !important;
+  }
+
+  body.sidebar-mobile-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .main-wrapper,
+  body.sidebar-collapsed .main-wrapper {
+    margin-left: 0;
+  }
+
+  body.sidebar-collapsed .brand-text,
+  body.sidebar-collapsed .nav-item .nav-label,
+  body.sidebar-collapsed .nav-item .nav-badge,
+  body.sidebar-collapsed .nav-section-label,
+  body.sidebar-collapsed .api-status-text {
+    opacity: 1;
+    width: auto;
+    pointer-events: auto;
+  }
+
+  body.sidebar-collapsed .sidebar-brand,
+  body.sidebar-collapsed .nav-item,
+  body.sidebar-collapsed .api-status-card {
+    justify-content: flex-start;
+    padding-left: 13px;
+    padding-right: 13px;
+    gap: 12px;
+  }
+
+  .topbar {
+    padding: 0 16px;
+  }
+
+  .content {
+    padding: 18px 16px 86px;
+  }
+
+  .hero-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+  }
+
+  .hero-visual {
+    display: none;
+  }
+
+  .live-clock {
+    display: none;
+  }
+
+  .search-box {
+    display: none;
+  }
+
+  .quick-book-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .kpi-card {
+    padding: 16px;
+  }
+
+  .kpi-value {
+    font-size: 1.55rem;
+  }
+
+  .filter-toolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .slot-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-chip span {
+    display: none;
+  }
+
+  .profile-chip {
+    padding: 4px;
+  }
+
+  .dropdown-menu {
+    width: min(300px, calc(100vw - 24px));
+    right: -46px;
+  }
+
+  .hero-content h2 {
+    font-size: 1.45rem;
+  }
+
+  .fab-group {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .back-to-top {
+    right: 22px;
+    bottom: 82px;
+  }
+}
+
+@media (max-width: 440px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-toolbar {
+    grid-template-columns: 1fr;
+  }
+}
